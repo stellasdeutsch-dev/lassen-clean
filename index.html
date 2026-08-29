@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Глагол lassen в немецком: шесть значений, спряжение, порядок слов, Ersatzinfinitiv и тест.">
+<meta property="og:title" content="Глагол lassen">
+<meta property="og:description" content="Немцы не стригутся сами. Они поручают. Разбор глагола lassen за 12 минут.">
+<style>*{margin:0}</style>
+<title>Глагол lassen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Caveat:wght@600;700&display=swap">
+
+<style>
+/* ============ TOKENS ============ */
+:root{
+  color-scheme: light;
+  --page:#ffffff;
+  --panel:#f2f2f4;
+  --panel-2:#f8f8f9;
+  --card:#ffffff;
+  --ink:#0b0c0e;
+  --ink-2:#33373f;
+  --muted:#6b7078;
+  --faint:#9aa0a8;
+  --line:#e6e7ea;
+  --line-2:#d8dade;
+  --blue:#1d6df5;
+  --blue-d:#1454ce;
+  --blue-soft:#e8f0ff;
+  --navy:#0f1421;
+  --yellow:#ffe873;
+  --yellow-d:#f2d34a;
+  --green:#12a06a;
+  --green-soft:#e4f6ee;
+  --red:#e0484d;
+  --red-soft:#fdecec;
+  --violet:#7a5af8;
+  --violet-soft:#efeaff;
+  --orange:#f2a024;
+  --orange-soft:#fdf0dc;
+
+  --r-xl:28px; --r-lg:20px; --r-md:14px; --r-sm:10px;
+  --sh-sm:0 1px 2px rgba(16,18,22,.05), 0 1px 1px rgba(16,18,22,.03);
+  --sh-md:0 4px 14px rgba(16,18,22,.07), 0 1px 3px rgba(16,18,22,.04);
+  --sh-lg:0 14px 40px rgba(16,18,22,.10), 0 3px 10px rgba(16,18,22,.05);
+  --sh-float:0 18px 44px rgba(16,18,22,.14), 0 4px 12px rgba(16,18,22,.06);
+
+  --sans:'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --hand:'Caveat', 'Bradley Hand', cursive;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--page);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,video{max-width:100%;display:block;}
+a{color:inherit;}
+button{font:inherit;color:inherit;}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px;}
+
+/* ============ LAYOUT ============ */
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 16px;}
+.sec{padding:14px 0;}
+.panel{
+  background:var(--panel);
+  border-radius:var(--r-xl);
+  padding:44px 14px;
+  position:relative;
+  overflow:hidden;
+}
+.inner{width:100%;max-width:940px;margin:0 auto;}
+
+@media (min-width:760px){
+  .wrap{padding:0 28px;}
+  .sec{padding:22px 0;}
+  .panel{padding:76px 40px;border-radius:34px;}
+}
+
+/* ============ TYPE ============ */
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.04;text-wrap:balance;}
+h1{font-size:clamp(38px,10.4vw,84px);}
+h2{font-size:clamp(28px,7.4vw,54px);}
+h3{font-size:clamp(20px,4.6vw,27px);letter-spacing:-.028em;line-height:1.18;}
+h4{font-size:17px;letter-spacing:-.02em;line-height:1.3;}
+p{margin:0;}
+.lede{color:var(--muted);font-size:clamp(15px,3.9vw,19px);line-height:1.62;max-width:60ch;}
+.thin{font-weight:800;color:var(--faint);}
+.center{text-align:center;}
+.center .lede{margin-left:auto;margin-right:auto;}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:7px 15px;
+  font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--ink-2);box-shadow:var(--sh-sm);
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);}
+
+.stack{display:flex;flex-direction:column;gap:16px;}
+.stack-lg{display:flex;flex-direction:column;gap:26px;}
+.center .eyebrow{align-self:center;}
+.center.stack,.center.stack-lg{align-items:center;}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:0;border-radius:999px;padding:15px 26px;
+  font-size:15.5px;font-weight:700;letter-spacing:-.01em;
+  cursor:pointer;text-decoration:none;
+  transition:transform .18s cubic-bezier(.2,.8,.3,1), background-color .18s, box-shadow .18s;
+}
+.btn:active{transform:scale(.97);}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(29,109,245,.28);}
+.btn-blue:hover{background:var(--blue-d);box-shadow:0 10px 26px rgba(29,109,245,.34);}
+.btn-navy{background:var(--navy);color:#fff;}
+.btn-navy:hover{background:#1c2437;}
+.btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line-2);box-shadow:var(--sh-sm);}
+.btn-ghost:hover{border-color:var(--faint);}
+.btn-lg{padding:18px 34px;font-size:16.5px;}
+.btn-sm{padding:10px 18px;font-size:14px;}
+.btn-row{display:flex;flex-wrap:wrap;gap:11px;}
+.center .btn-row{justify-content:center;}
+
+/* ============ NAV ============ */
+.nav{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:saturate(1.5) blur(14px);
+  -webkit-backdrop-filter:saturate(1.5) blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s;
+}
+.nav.stuck{border-bottom-color:var(--line);}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;height:62px;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.03em;font-size:18px;text-decoration:none;}
+.mark{width:28px;height:28px;flex:none;}
+.nav-links{display:none;gap:26px;font-size:14.5px;font-weight:600;color:var(--ink-2);}
+.nav-links a{text-decoration:none;transition:color .16s;}
+.nav-links a:hover{color:var(--blue);}
+@media (min-width:900px){.nav-links{display:flex;}.nav-in{height:74px;}}
+
+/* ============ HERO ============ */
+.hero{
+  background:var(--panel-2);
+  border-radius:var(--r-xl);
+  padding:42px 16px 46px;
+  position:relative;overflow:hidden;
+  border:1px solid var(--line);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle at 1px 1px, rgba(11,12,14,.055) 1px, transparent 0);
+  background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 30%, #000 20%, transparent 78%);
+  mask-image:radial-gradient(120% 90% at 50% 30%, #000 20%, transparent 78%);
+}
+.hero-in{position:relative;z-index:2;max-width:820px;margin:0 auto;text-align:center;}
+.logo-tile{
+  width:64px;height:64px;border-radius:19px;background:var(--card);
+  box-shadow:var(--sh-float);display:grid;place-items:center;margin:0 auto 26px;
+}
+.logo-tile svg{width:32px;height:32px;}
+.hero h1{margin-bottom:18px;}
+.hero h1 .l{display:block;}
+.hero .lede{margin:0 auto 26px;}
+@media (min-width:760px){.hero{padding:66px 40px 74px;border-radius:34px;}}
+@media (min-width:1040px){.hero{padding:84px 40px 96px;}}
+
+/* floating cards */
+.floats{position:relative;z-index:3;margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.float{
+  background:var(--card);border-radius:var(--r-md);
+  box-shadow:var(--sh-float);padding:13px 14px;text-align:left;
+}
+.float .fl-lab{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:6px;}
+.float .fl-mono{font-family:var(--mono);font-size:13px;font-weight:600;line-height:1.5;}
+.note{
+  background:var(--yellow);border-radius:4px;padding:16px 15px 18px;
+  box-shadow:var(--sh-float);transform:rotate(-2.4deg);
+  font-family:var(--hand);font-size:20px;line-height:1.24;color:#3d3410;position:relative;
+}
+.note::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:#e05252;box-shadow:0 2px 4px rgba(0,0,0,.25);transform:translateX(-50%);}
+.grid-2 .float:nth-child(1){grid-column:1/-1;}
+
+@media (min-width:1040px){
+  .floats{position:absolute;inset:0;margin:0;display:block;pointer-events:none;}
+  .floats > *{position:absolute;width:auto;pointer-events:auto;}
+  .f-note{width:206px;top:8%;left:-6px;}
+  .f-forms{width:190px;bottom:12%;left:12px;}
+  .f-perf{width:214px;top:11%;right:-4px;}
+  .f-akk{width:180px;bottom:15%;right:16px;}
+}
+
+/* hero load choreography */
+.js .anim .fx{opacity:0;transform:translateY(16px);}
+.anim .fx-run{animation:rise .72s cubic-bezier(.16,.84,.3,1) forwards;}
+@keyframes rise{to{opacity:1;transform:translateY(0);}}
+.js .anim .fxd{opacity:0;transform:translateY(-26px) rotate(-9deg) scale(.94);}
+.anim .fxd-run{animation:drop .82s cubic-bezier(.18,.9,.28,1) forwards;}
+@keyframes drop{to{opacity:1;transform:translateY(0) rotate(var(--rot,0deg)) scale(1);}}
+.f-note{--rot:-2.4deg;}
+.f-forms{--rot:1.8deg;}
+.f-perf{--rot:2.2deg;}
+.f-akk{--rot:-1.6deg;}
+@media (min-width:1040px){
+  .bob{animation:bob 7s ease-in-out infinite;}
+  .bob2{animation:bob 8.4s ease-in-out .9s infinite;}
+  @keyframes bob{0%,100%{translate:0 0;}50%{translate:0 -11px;}}
+}
+
+/* ============ SCROLL REVEAL ============ */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .74s cubic-bezier(.16,.84,.3,1),transform .74s cubic-bezier(.16,.84,.3,1);transition-delay:calc(var(--i,0)*95ms);}
+.rv.in{opacity:1;transform:none;}
+
+/* ============ CARDS ============ */
+.card{background:var(--card);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-sm);border:1px solid var(--line);}
+.grid{display:grid;gap:12px;}
+@media (min-width:700px){.grid.g2{grid-template-columns:1fr 1fr;}.grid.g3{grid-template-columns:repeat(3,1fr);}}
+
+/* story */
+.story{font-size:clamp(16px,4.2vw,18.5px);line-height:1.72;color:var(--ink-2);display:flex;flex-direction:column;gap:15px;max-width:56ch;}
+.story .beat{font-weight:800;color:var(--ink);}
+.story .de{font-family:var(--mono);font-size:.92em;font-weight:600;background:var(--panel);padding:1px 6px;border-radius:5px;}
+
+/* ============ SWITCH SCENE ============ */
+.scene{background:var(--card);border-radius:var(--r-lg);border:1px solid var(--line);box-shadow:var(--sh-md);overflow:hidden;}
+.scene-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);}
+.scene-tab{background:transparent;border:0;padding:15px 10px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:var(--faint);cursor:pointer;transition:color .2s,background .2s;position:relative;}
+.scene-tab.on{color:var(--ink);background:var(--panel-2);}
+.scene-tab.on::after{content:"";position:absolute;left:14%;right:14%;bottom:-1px;height:2.5px;border-radius:2px;background:var(--blue);}
+.scene-body{padding:24px 16px 28px;}
+@media (min-width:700px){.scene-body{padding:34px 34px 38px;}}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:8px;}
+.chip{
+  font-family:var(--mono);font-size:14.5px;font-weight:600;
+  background:var(--panel);border:1px solid var(--line-2);border-radius:9px;padding:8px 12px;
+  opacity:0;transform:translateY(9px) scale(.96);
+  animation:chipIn .46s cubic-bezier(.16,.84,.3,1) forwards;
+  animation-delay:calc(var(--i,0)*80ms);
+}
+@keyframes chipIn{to{opacity:1;transform:none;}}
+.chip.hi{background:var(--violet-soft);border-color:#d5cbff;color:#43349c;}
+.chip.mut{opacity:.5;}
+.chip-ru{text-align:center;color:var(--muted);font-size:14px;margin-bottom:22px;}
+
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;}
+.node{
+  display:flex;align-items:center;gap:10px;
+  background:var(--card);border:1px solid var(--line-2);border-radius:12px;
+  padding:11px 15px;box-shadow:var(--sh-sm);font-weight:700;font-size:14.5px;letter-spacing:-.015em;
+  min-width:186px;justify-content:center;
+}
+.node .ic{width:22px;height:22px;flex:none;}
+.node.you{background:var(--navy);color:#fff;border-color:var(--navy);}
+.node.mid{background:var(--violet-soft);border-color:#d5cbff;color:#3d2f92;}
+.node.res{background:var(--green-soft);border-color:#bfe6d5;color:#0b6a47;}
+.link{width:2px;height:26px;background:linear-gradient(var(--line-2),var(--line-2));position:relative;}
+.link::after{
+  content:"";position:absolute;left:50%;top:0;width:7px;height:7px;border-radius:50%;
+  background:var(--blue);transform:translateX(-50%);
+  animation:travel 1.9s cubic-bezier(.5,0,.5,1) infinite;
+}
+@keyframes travel{0%{top:-3px;opacity:0;}18%{opacity:1;}82%{opacity:1;}100%{top:22px;opacity:0;}}
+.link .lab{
+  position:absolute;left:calc(50% + 16px);top:50%;transform:translateY(-50%);
+  white-space:nowrap;font-size:11.5px;font-weight:700;color:var(--faint);letter-spacing:.02em;
+}
+.mid-wrap{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.16,.84,.3,1),opacity .4s;}
+.mid-wrap.show{grid-template-rows:1fr;opacity:1;}
+.mid-wrap > div{overflow:hidden;display:flex;flex-direction:column;align-items:center;}
+
+.verdict{margin-top:22px;text-align:center;font-size:14.5px;font-weight:600;color:var(--muted);}
+.verdict b{color:var(--ink);}
+
+/* ============ MEANING CARDS ============ */
+.mean{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--sh-sm);overflow:hidden;transition:box-shadow .25s,border-color .25s;
+}
+.mean:hover{box-shadow:var(--sh-md);}
+.mean-head{
+  width:100%;background:transparent;border:0;text-align:left;cursor:pointer;
+  display:flex;align-items:flex-start;gap:13px;padding:19px 18px;
+}
+.mean-num{
+  width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:12.5px;font-weight:700;
+  background:var(--panel);color:var(--ink-2);transition:background .25s,color .25s;
+}
+.mean.open .mean-num{background:var(--blue);color:#fff;}
+.mean-t{flex:1;min-width:0;}
+.mean-t .de{font-family:var(--mono);font-size:13px;color:var(--blue);font-weight:600;display:block;margin-top:3px;}
+.mean-x{width:20px;height:20px;flex:none;margin-top:5px;color:var(--faint);transition:transform .32s cubic-bezier(.16,.84,.3,1);}
+.mean.open .mean-x{transform:rotate(45deg);color:var(--blue);}
+.mean-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.16,.84,.3,1);}
+.mean.open .mean-body{grid-template-rows:1fr;}
+.mean-body > div{overflow:hidden;}
+.mean-inner{padding:0 18px 20px;display:flex;flex-direction:column;gap:11px;}
+.ex{
+  background:var(--panel-2);border-left:2.5px solid var(--line-2);border-radius:0 9px 9px 0;padding:11px 13px;
+  transition:border-color .25s;
+}
+.mean.open .ex{border-left-color:var(--blue);}
+.ex .de{font-family:var(--mono);font-size:14px;font-weight:600;line-height:1.5;}
+.ex .ru{font-size:13.5px;color:var(--muted);margin-top:3px;}
+.tip{display:flex;gap:9px;align-items:flex-start;background:var(--orange-soft);border-radius:11px;padding:12px 14px;font-size:13.8px;line-height:1.55;color:#6b4a10;}
+.tip svg{width:17px;height:17px;flex:none;margin-top:2px;}
+
+/* ============ TABLE ============ */
+.tabs{display:flex;gap:6px;background:var(--panel);border-radius:999px;padding:5px;width:max-content;max-width:100%;overflow-x:auto;margin:0 auto 20px;}
+.tab{border:0;background:transparent;border-radius:999px;padding:9px 17px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .22s,color .22s,box-shadow .22s;}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:var(--sh-sm);}
+.tbl-wrap{overflow-x:auto;border-radius:var(--r-md);border:1px solid var(--line);background:var(--card);}
+table{border-collapse:collapse;width:100%;min-width:320px;}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14.5px;}
+th{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);font-weight:700;background:var(--panel-2);}
+tbody tr:last-child td{border-bottom:0;}
+td.pron{font-weight:600;color:var(--muted);width:38%;}
+td.form{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums;}
+td.form em{font-style:normal;background:var(--yellow);padding:0 3px;border-radius:3px;}
+tbody tr{opacity:0;transform:translateY(7px);animation:rowIn .4s ease forwards;animation-delay:calc(var(--i,0)*45ms);}
+@keyframes rowIn{to{opacity:1;transform:none;}}
+
+/* ============ BUILDER ============ */
+.builder{background:var(--card);border-radius:var(--r-lg);border:1px solid var(--line);box-shadow:var(--sh-md);overflow:hidden;}
+.b-tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none;}
+.b-tabs::-webkit-scrollbar{display:none;}
+.b-tab{flex:1 0 auto;background:transparent;border:0;padding:15px 16px;font-size:13px;font-weight:700;color:var(--faint);cursor:pointer;white-space:nowrap;position:relative;transition:color .2s,background .2s;}
+.b-tab.on{color:var(--ink);background:var(--panel-2);}
+.b-tab.on::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:2.5px;border-radius:2px;background:var(--blue);}
+.b-body{padding:26px 14px 22px;}
+@media (min-width:700px){.b-body{padding:36px 32px 28px;}}
+
+.b-goal{text-align:center;font-size:14px;color:var(--muted);margin-bottom:22px;}
+.b-goal b{color:var(--ink);font-weight:700;}
+.b-rail{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px;
+  min-height:96px;padding:16px 6px;background:var(--panel-2);border-radius:var(--r-md);border:1px dashed var(--line-2);
+}
+.slot{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(14px) scale(.9);transition:opacity .42s cubic-bezier(.16,.84,.3,1),transform .42s cubic-bezier(.16,.84,.3,1);}
+.slot.on{opacity:1;transform:none;}
+.slot.act .word{box-shadow:0 0 0 3px rgba(29,109,245,.18),var(--sh-md);border-color:var(--blue);}
+.word{
+  font-family:var(--mono);font-size:15px;font-weight:600;
+  background:var(--card);border:1.5px solid var(--line-2);border-radius:10px;padding:9px 12px;
+  box-shadow:var(--sh-sm);transition:box-shadow .3s,border-color .3s,background .3s;white-space:nowrap;
+}
+.word.v{background:var(--violet-soft);border-color:#d5cbff;color:#3d2f92;}
+.word.k{background:var(--blue-soft);border-color:#c5daff;color:#0f4bb3;}
+.word.g{background:var(--green-soft);border-color:#bfe6d5;color:#0b6a47;}
+.slot .tag{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);white-space:nowrap;}
+.slot.act .tag{color:var(--blue);}
+
+.b-note{
+  margin-top:18px;min-height:76px;background:var(--panel);border-radius:var(--r-md);padding:15px 16px;
+  font-size:14.5px;line-height:1.6;color:var(--ink-2);
+}
+.b-note strong{color:var(--ink);}
+.b-note.flash{animation:flash .5s ease;}
+@keyframes flash{0%{background:var(--blue-soft);}100%{background:var(--panel);}}
+
+.b-ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;}
+.dots{display:flex;gap:6px;}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line-2);transition:background .3s,width .3s;}
+.dots i.on{background:var(--blue);width:20px;border-radius:4px;}
+.b-btns{display:flex;gap:8px;}
+.icb{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:var(--card);
+  display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh-sm);
+  transition:transform .16s,border-color .2s,opacity .2s;
+}
+.icb:hover{border-color:var(--faint);}
+.icb:active{transform:scale(.93);}
+.icb[disabled]{opacity:.35;cursor:default;}
+.icb svg{width:17px;height:17px;}
+.icb.pri{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(29,109,245,.3);}
+.icb.pri:hover{background:var(--blue-d);}
+
+.b-final{
+  margin-top:16px;text-align:center;font-family:var(--mono);font-size:15px;font-weight:600;
+  opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;
+}
+.b-final.on{opacity:1;transform:none;}
+.b-final .ru{display:block;font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--muted);margin-top:5px;}
+
+/* ============ MORPH ============ */
+.morph{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-sm);}
+.morph-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-family:var(--mono);font-size:clamp(14px,4.2vw,18px);font-weight:600;}
+.strike{position:relative;color:var(--red);}
+.strike::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:2.5px;background:var(--red);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,.84,.3,1) .25s;}
+.morph.in .strike::after{transform:scaleX(1);}
+.arrow{color:var(--faint);opacity:0;transform:translateX(-6px);transition:opacity .4s .7s,transform .4s .7s;}
+.morph.in .arrow{opacity:1;transform:none;}
+.good{background:var(--green-soft);color:#0b6a47;padding:4px 10px;border-radius:8px;opacity:0;transform:scale(.9);transition:opacity .45s .85s,transform .45s cubic-bezier(.16,.84,.3,1) .85s;}
+.morph.in .good{opacity:1;transform:none;}
+
+/* ============ QUIZ ============ */
+.quiz{background:var(--card);border-radius:var(--r-lg);border:1px solid var(--line);box-shadow:var(--sh-md);overflow:hidden;}
+.q-bar{height:4px;background:var(--panel);}
+.q-bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .45s cubic-bezier(.16,.84,.3,1);}
+.q-body{padding:24px 16px 26px;}
+@media (min-width:700px){.q-body{padding:34px 34px 32px;}}
+.q-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:14px;}
+.q-txt{font-size:clamp(18px,4.8vw,23px);font-weight:800;letter-spacing:-.025em;line-height:1.28;margin-bottom:6px;}
+.q-sub{font-family:var(--mono);font-size:14px;color:var(--muted);margin-bottom:18px;}
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;cursor:pointer;
+  background:var(--card);border:1.5px solid var(--line-2);border-radius:12px;padding:14px 15px;
+  font-family:var(--mono);font-size:14.5px;font-weight:600;
+  transition:border-color .2s,background .2s,transform .15s;
+}
+.opt:hover:not([disabled]){border-color:var(--faint);}
+.opt:active:not([disabled]){transform:scale(.99);}
+.opt .k{width:22px;height:22px;flex:none;border-radius:6px;background:var(--panel);display:grid;place-items:center;font-size:11px;color:var(--muted);}
+.opt.right{border-color:var(--green);background:var(--green-soft);color:#0b6a47;}
+.opt.right .k{background:var(--green);color:#fff;}
+.opt.wrong{border-color:var(--red);background:var(--red-soft);color:#96262a;}
+.opt.wrong .k{background:var(--red);color:#fff;}
+.opt[disabled]{cursor:default;}
+.q-exp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.16,.84,.3,1);}
+.q-exp.on{grid-template-rows:1fr;margin-top:14px;}
+.q-exp > div{overflow:hidden;}
+.q-exp p{background:var(--panel);border-radius:12px;padding:14px 15px;font-size:14.3px;line-height:1.6;color:var(--ink-2);}
+.q-exp code{font-family:var(--mono);font-size:.94em;background:var(--card);padding:1px 5px;border-radius:4px;border:1px solid var(--line);}
+.q-next{margin-top:16px;display:flex;justify-content:flex-end;}
+.q-done{text-align:center;padding:8px 0 4px;}
+.q-score{font-size:clamp(46px,13vw,72px);font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;}
+.q-score small{font-size:.4em;color:var(--faint);font-weight:700;}
+
+/* ============ CHEAT SHEET ============ */
+.cheat{display:flex;flex-direction:column;gap:9px;}
+.cheat li{
+  display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:13px;padding:15px 16px;box-shadow:var(--sh-sm);font-size:15px;line-height:1.55;
+}
+.cheat .n{width:24px;height:24px;flex:none;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:11.5px;font-weight:700;}
+.cheat b{font-weight:800;}
+.cheat code{font-family:var(--mono);font-size:.92em;background:var(--panel);padding:1px 5px;border-radius:4px;}
+ul{margin:0;padding:0;list-style:none;}
+
+/* ============ AD ============ */
+.ad{background:var(--navy);color:#fff;border-radius:var(--r-xl);padding:44px 16px;position:relative;overflow:hidden;}
+.ad::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(70% 44% at 50% -8%, rgba(29,109,245,.42), transparent 70%);
+}
+.ad > *{position:relative;z-index:2;}
+.ad h2{color:#fff;}
+.ad .lede{color:#a3abbd;}
+.ad .eyebrow{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16);color:#dfe4ee;box-shadow:none;}
+.ad .story{color:#c2c9d8;}
+.ad .story .beat{color:#fff;}
+.ad .story .de{background:rgba(255,255,255,.1);color:#dfe4ee;}
+@media (min-width:760px){.ad{padding:78px 40px;border-radius:34px;}}
+
+.pains{display:flex;flex-direction:column;gap:9px;}
+.pain{
+  display:flex;gap:12px;align-items:flex-start;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);
+  border-radius:13px;padding:14px 15px;font-size:14.8px;line-height:1.55;color:#c9d0de;
+}
+.pain b{color:#fff;font-weight:700;}
+.pain .x{width:20px;height:20px;flex:none;margin-top:2px;color:#ff7a7f;}
+
+.shots{display:flex;gap:12px;overflow-x:auto;padding:4px 16px 16px;margin:0 -16px;scroll-snap-type:x mandatory;scrollbar-width:none;}
+.shots::-webkit-scrollbar{display:none;}
+.shot{flex:0 0 84%;max-width:520px;scroll-snap-align:center;background:#fff;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--sh-lg);}
+.shot img{width:100%;height:auto;}
+.shot .cap{padding:12px 14px 14px;background:#fff;color:var(--ink);}
+.shot .cap b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;}
+.shot .cap span{font-size:13px;color:var(--muted);}
+@media (min-width:760px){.shots{padding:4px 40px 18px;margin:0 -40px;}.shot{flex:0 0 62%;}}
+@media (min-width:1100px){.shot{flex:0 0 46%;}}
+.swipe-hint{display:flex;align-items:center;gap:7px;justify-content:center;font-size:12px;font-weight:600;color:#78819a;letter-spacing:.03em;}
+
+.vid{border-radius:var(--r-md);overflow:hidden;box-shadow:var(--sh-lg);background:#fff;}
+.vid video{width:100%;height:auto;display:block;}
+
+.feats{display:grid;gap:10px;}
+@media (min-width:700px){.feats{grid-template-columns:1fr 1fr;}}
+.feat{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:15px 16px;}
+.feat .c{width:22px;height:22px;flex:none;margin-top:1px;color:#5fd1a0;}
+.feat b{display:block;font-size:14.8px;font-weight:800;letter-spacing:-.02em;color:#fff;margin-bottom:2px;}
+.feat span{font-size:13.6px;line-height:1.5;color:#a8b0c2;}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media (min-width:700px){.stats{grid-template-columns:repeat(4,1fr);}}
+.stat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:17px 15px;text-align:center;}
+.stat .v{font-size:clamp(25px,7vw,34px);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1;}
+.stat .l{font-size:12.3px;color:#98a1b4;margin-top:6px;line-height:1.35;}
+
+.price{background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:26px 20px 24px;box-shadow:var(--sh-lg);}
+.price-rows{display:flex;flex-direction:column;gap:8px;margin:18px 0;}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font-size:14.5px;}
+.prow b{font-weight:700;}
+.prow .amt{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;}
+.prow.best{border-color:var(--blue);background:var(--blue-soft);}
+.prow.best .amt{color:var(--blue);}
+.prow .old{color:var(--faint);text-decoration:line-through;font-weight:600;margin-right:6px;}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--blue);color:#fff;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:2px;}
+.gift{display:flex;gap:10px;align-items:center;background:var(--yellow);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;color:#3d3410;}
+.price .btn{width:100%;margin-top:16px;}
+.fine{font-size:12.5px;color:var(--faint);text-align:center;margin-top:11px;line-height:1.5;}
+
+.kicker{font-family:var(--mono);font-size:clamp(15px,4vw,19px);font-weight:600;color:#fff;text-align:center;line-height:1.6;}
+.kicker span{color:#7fa8ff;}
+
+/* ============ POSTER MARQUEE (ad block) ============ */
+.mq{overflow:hidden;margin:0 -16px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+.mq + .mq{margin-top:12px;}
+.mq-row{display:flex;gap:12px;width:max-content;animation:slide 54s linear infinite;}
+.mq-row.rev{animation-direction:reverse;animation-duration:66s;}
+.mq:hover .mq-row,.mq:focus-within .mq-row{animation-play-state:paused;}
+@keyframes slide{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.mq-item{flex:0 0 auto;width:150px;border-radius:12px;overflow:hidden;box-shadow:var(--sh-lg);background:#fff;}
+.mq-item img{display:block;width:100%;height:auto;}
+@media (min-width:760px){.mq{margin:0 -40px;}.mq-item{width:210px;}}
+
+/* ============ REVIEWS (ad block) ============ */
+.revs{display:grid;gap:11px;}
+@media (min-width:900px){.revs{grid-template-columns:repeat(3,1fr);align-items:start;}}
+.revcard{border-radius:14px;overflow:hidden;box-shadow:var(--sh-lg);background:#17212b;}
+.revcard img{display:block;width:100%;height:auto;}
+
+/* ============ FOOTER ============ */
+.foot{padding:34px 0 46px;text-align:center;color:var(--faint);font-size:13.5px;line-height:1.7;}
+.foot a{color:var(--ink-2);font-weight:600;text-decoration:none;}
+.foot a:hover{color:var(--blue);}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+  .rv{opacity:1;transform:none;}
+  .anim .fx,.anim .fxd{opacity:1;transform:none;}
+  .chip,tbody tr{opacity:1;transform:none;}
+}
+</style>
+
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#1d6df5"/>
+        <circle cx="11.5" cy="11.5" r="3.1" fill="#8fbaff"/>
+        <circle cx="20.5" cy="11.5" r="3.1" fill="#fff"/>
+        <circle cx="11.5" cy="20.5" r="3.1" fill="#fff"/>
+        <circle cx="20.5" cy="20.5" r="3.1" fill="#8fbaff"/>
+      </svg>
+      Stellas
+    </a>
+    <div class="nav-links">
+      <a href="#znach">Значения</a>
+      <a href="#spr">Спряжение</a>
+      <a href="#order">Порядок слов</a>
+      <a href="#test">Тест</a>
+    </div>
+    
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<div id="top"></div>
+<section class="sec">
+  <div class="wrap">
+    <div class="hero anim" id="hero">
+      <div class="hero-in">
+        <div class="logo-tile fx" data-fx="0">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="11" cy="11" r="3.4" fill="#1d6df5"/>
+            <circle cx="21" cy="11" r="3.4" fill="#0b0c0e"/>
+            <circle cx="11" cy="21" r="3.4" fill="#0b0c0e"/>
+            <circle cx="21" cy="21" r="3.4" fill="#1d6df5"/>
+          </svg>
+        </div>
+        <h1>
+          <span class="l fx" data-fx="1">Lassen делает</span>
+          <span class="l thin fx" data-fx="2">всё чужими руками</span>
+        </h1>
+        <p class="lede fx" data-fx="3">Немцы не стригутся сами. Они поручают. Шесть значений, три формы, один падеж и одна ловушка в Perfekt — за двенадцать минут.</p>
+        <div class="btn-row fx" data-fx="4" style="justify-content:center">
+          <a class="btn btn-blue btn-lg" href="#hook">Начать разбор</a>
+          <a class="btn btn-ghost btn-lg" href="#test">Сразу к тесту</a>
+        </div>
+      </div>
+
+      <div class="floats grid-2">
+        <div class="note f-note fxd bob" data-fx="5">ich lasse meine Haare schneiden = я НЕ сам себя стригу</div>
+        <div class="float f-forms fxd bob2" data-fx="6">
+          <div class="fl-lab">Три формы</div>
+          <div class="fl-mono">lassen<br>ließ<br>gelassen</div>
+        </div>
+        <div class="float f-perf fxd bob2" data-fx="7">
+          <div class="fl-lab">Perfekt · ловушка</div>
+          <div class="fl-mono">habe … schneiden<br><span style="color:var(--red);text-decoration:line-through">gelassen</span> <span style="color:var(--green)">lassen</span></div>
+        </div>
+        <div class="float f-akk fxd bob" data-fx="8">
+          <div class="fl-lab">Падеж</div>
+          <div class="fl-mono">immer<br><span style="color:var(--blue)">Akkusativ</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOOK ================= -->
+<section class="sec" id="hook">
+  <div class="wrap">
+    <div class="panel">
+      <div class="inner stack-lg">
+        <div class="stack center rv">
+          <span class="eyebrow"><i class="dot"></i>С чего всё начинается</span>
+          <h2>Ты подстригся. Сам?</h2>
+        </div>
+
+        <div class="story rv" style="--i:1;margin:0 auto">
+          <p>У меня есть знакомый. Знакомый учит немецкий два года. Знакомый вышел из парикмахерской и написал в чат: <span class="de">Ich habe meine Haare geschnitten.</span></p>
+          <p>Немец в чате отвечает, о, ты сам себя постриг?</p>
+          <p>Знакомый говорит, нет, меня постригли. Немец говорит, тогда ты сказал не то.</p>
+          <p>Знакомый говорит, а как надо. Немец говорит, lassen.</p>
+          <p>Знакомый гуглит lassen. Гугл говорит: оставлять.</p>
+          <p class="beat">Знакомый закрывает гугл.</p>
+        </div>
+
+        <p class="lede rv" style="--i:2;margin:0 auto">«Оставлять» — это одно значение из шести. И оно даже не самое частое. Вот что происходит на самом деле.</p>
+
+        <div class="scene rv" style="--i:3" id="scene">
+          <div class="scene-tabs">
+            <button class="scene-tab on" data-sc="0">Ich schneide meine Haare</button>
+            <button class="scene-tab" data-sc="1">Ich lasse meine Haare schneiden</button>
+          </div>
+          <div class="scene-body">
+            <div class="chips" id="scChips"></div>
+            <div class="chip-ru" id="scRu"></div>
+
+            <div class="flow">
+              <div class="node you">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/></svg>
+                ich
+              </div>
+              <div class="link"><span class="lab" id="lab1">беру ножницы</span></div>
+              <div class="mid-wrap" id="midWrap">
+                <div>
+                  <div class="node mid">
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.6 20 18M8.2 16.4 20 6"/></svg>
+                    der Friseur
+                  </div>
+                  <div class="link"><span class="lab">стрижёт</span></div>
+                </div>
+              </div>
+              <div class="node res">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
+                meine Haare
+              </div>
+            </div>
+
+            <div class="verdict" id="scVerdict"></div>
+          </div>
+        </div>
+
+        <div class="tip rv" style="--i:4;max-width:640px;margin:0 auto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          <div>По-русски мы говорим «я помыл машину», «я починил велосипед», «я заверил документы» — и не имеем в виду, что делали это своими руками. Немцы имеют. Поэтому им нужен lassen.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEANINGS ================= -->
+<section class="sec" id="znach">
+  <div class="wrap">
+    <div class="panel">
+      <div class="inner stack-lg">
+        <div class="stack center rv">
+          <span class="eyebrow"><i class="dot"></i>Значения</span>
+          <h2>Шесть значений.<br><span class="thin">Одно основное</span></h2>
+          <p class="lede">Основное значение одно — оставлять. Рабочих два — поручить и позволить. Остальные три вырастают из них. Нажми на любое.</p>
+        </div>
+        <div class="grid rv" style="--i:1" id="means"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONJUGATION ================= -->
+<section class="sec" id="spr">
+  <div class="wrap">
+    <div class="panel">
+      <div class="inner stack-lg">
+        <div class="stack center rv">
+          <span class="eyebrow"><i class="dot"></i>Спряжение</span>
+          <h2>lassen · ließ · gelassen</h2>
+          <p class="lede">В Präsens у <code style="font-family:var(--mono)">du</code> и <code style="font-family:var(--mono)">er/sie/es</code> вылезает умлаут: <b>lässt</b>. Одна форма на двоих — запоминать надо один раз.</p>
+        </div>
+        <div class="rv" style="--i:1">
+          <div class="tabs" id="cjTabs">
+            <button class="tab on" data-cj="0">Präsens</button>
+            <button class="tab" data-cj="1">Präteritum</button>
+            <button class="tab" data-cj="2">Perfekt</button>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Лицо</th><th id="cjHead">Präsens</th></tr></thead>
+              <tbody id="cjBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORD ORDER BUILDER ================= -->
+<section class="sec" id="order">
+  <div class="wrap">
+    <div class="panel">
+      <div class="inner stack-lg">
+        <div class="stack center rv">
+          <span class="eyebrow"><i class="dot"></i>Порядок слов</span>
+          <h2>Собери предложение<br><span class="thin">по шагам</span></h2>
+          <p class="lede">Тут все и ломаются. Не потому, что сложно, а потому, что глаголы разъезжаются по краям. Нажимай «дальше» и смотри, куда что встаёт.</p>
+        </div>
+
+        <div class="builder rv" style="--i:1" id="builder">
+          <div class="b-tabs" id="bTabs">
+            <button class="b-tab on" data-b="0">2 глагола</button>
+            <button class="b-tab" data-b="1">3 глагола</button>
+            <button class="b-tab" data-b="2">Perfekt</button>
+            <button class="b-tab" data-b="3">sich lassen</button>
+          </div>
+          <div class="b-body">
+            <div class="b-goal" id="bGoal"></div>
+            <div class="b-rail" id="bRail"></div>
+            <div class="b-note" id="bNote"></div>
+            <div class="b-ctrl">
+              <div class="dots" id="bDots"></div>
+              <div class="b-btns">
+                <button class="icb" id="bPrev" aria-label="Назад">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+                </button>
+                <button class="icb pri" id="bNext" aria-label="Дальше">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="b-final" id="bFinal"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ERSATZINFINITIV ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="panel">
+      <div class="inner stack-lg">
+        <div class="stack center rv">
+          <span class="eyebrow"><i class="dot"></i>Ersatzinfinitiv</span>
+          <h2>Perfekt без <span class="thin">ge-</span></h2>
+          <p class="lede">Когда в предложении три глагола и больше, последние два остаются в инфинитиве. Поэтому <b>gelassen</b> исчезает и на его месте стоит <b>lassen</b>.</p>
+        </div>
+
+        <div class="morph rv" style="--i:1" id="morph1">
+          <div class="fl-lab" style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)">Поручил постричь</div>
+          <div class="morph-row">
+            <span>Ich habe meine Haare schneiden</span>
+            <span class="strike">gelassen</span>
+            <span class="arrow">→</span>
+            <span class="good">lassen</span>
+          </div>
+        </div>
+
+        <div class="grid g2 rv" style="--i:2">
+          <div class="card">
+            <h4 style="margin-bottom:10px;color:var(--green)">Тут ge- нужен</h4>
+            <div class="ex" style="border-left-color:var(--green)">
+              <div class="de">Ich habe meine Tasche im Auto <b>gelassen</b>.</div>
+              <div class="ru">Я оставил сумку в машине.</div>
+            </div>
+            <p style="font-size:13.8px;color:var(--muted);margin-top:11px;line-height:1.55">Один глагол — lassen работает сам за себя. Значение «оставлять». Обычный Partizip II.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:10px;color:var(--red)">А тут — нет</h4>
+            <div class="ex" style="border-left-color:var(--red)">
+              <div class="de">Ich habe mein Auto waschen <b>lassen</b>.</div>
+              <div class="ru">Я помыл машину (не сам).</div>
+            </div>
+            <p style="font-size:13.8px;color:var(--muted);margin-top:11px;line-height:1.55">Три глагола: habe + waschen + lassen. Последние два — в инфинитиве. Никакого gewaschen и никакого gelassen.</p>
+          </div>
+        </div>
+
+        <div class="tip rv" style="--i:3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+          <div><b>Способ проверить себя.</b> Посчитай глаголы. Один — ставь gelassen. Два и больше — ставь lassen. Всё.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AKKUSATIV ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="panel">
+      <div class="inner stack-lg">
+        <div class="stack center rv">
+          <span class="eyebrow"><i class="dot"></i>Падеж</span>
+          <h2>Не «кому».<br><span class="thin">Всегда «кого»</span></h2>
+          <p class="lede">По-русски мы разрешаем <b>кому-то</b>. Дательный. По-немецки lassen разрешает <b>кого-то</b>. Винительный. Это ломает мозг ровно один раз.</p>
+        </div>
+
+        <div class="grid g2 rv" style="--i:1">
+          <div class="card">
+            <h4 style="margin-bottom:10px;color:var(--red)">Как хочется сказать</h4>
+            <div class="ex" style="border-left-color:var(--red)">
+              <div class="de" style="color:var(--red)">Ich lasse <b>meinem</b> Kind fernsehen.</div>
+              <div class="ru">По аналогии с русским «разрешаю ребёнку».</div>
+            </div>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:10px;color:var(--green)">Как надо</h4>
+            <div class="ex" style="border-left-color:var(--green)">
+              <div class="de" style="color:var(--green)">Ich lasse <b>mein</b> Kind fernsehen.</div>
+              <div class="ru">Я разрешаю своему ребёнку смотреть телевизор.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g3 rv" style="--i:2">
+          <div class="card" style="text-align:center;padding:18px 14px">
+            <div class="fl-mono" style="font-family:var(--mono);font-size:16px;font-weight:700;color:var(--blue)">mich</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">Lass <b>mich</b> raus</div>
+          </div>
+          <div class="card" style="text-align:center;padding:18px 14px">
+            <div class="fl-mono" style="font-family:var(--mono);font-size:16px;font-weight:700;color:var(--blue)">uns</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">Lass <b>uns</b> gehen</div>
+          </div>
+          <div class="card" style="text-align:center;padding:18px 14px">
+            <div class="fl-mono" style="font-family:var(--mono);font-size:16px;font-weight:700;color:var(--blue)">ihn</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">Lassen Sie <b>ihn</b> schlafen</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="sec" id="test">
+  <div class="wrap">
+    <div class="panel">
+      <div class="inner stack-lg">
+        <div class="stack center rv">
+          <span class="eyebrow"><i class="dot"></i>Проверка</span>
+          <h2>Шесть вопросов</h2>
+          <p class="lede">Без «попробуйте ещё раз». Ошибся — сразу объясняем, почему.</p>
+        </div>
+
+        <div class="quiz rv" style="--i:1" id="quiz">
+          <div class="q-bar"><i id="qBar"></i></div>
+          <div class="q-body" id="qBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHEAT SHEET ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="panel">
+      <div class="inner stack-lg">
+        <div class="stack center rv">
+          <span class="eyebrow"><i class="dot"></i>Итог</span>
+          <h2>Шпаргалка</h2>
+        </div>
+        <ul class="cheat rv" style="--i:1">
+          <li><span class="n">1</span><div>Основное значение одно — <b>оставлять</b>. <code>Ich lasse die Tasche im Auto.</code></div></li>
+          <li><span class="n">2</span><div>Два рабочих — <b>поручить</b> и <b>позволить</b>. <code>Ich lasse mein Auto waschen.</code></div></li>
+          <li><span class="n">3</span><div>Imperativ: <b>Lass uns…</b> — давай. <b>Lassen Sie mich…</b> — позвольте.</div></li>
+          <li><span class="n">4</span><div><b>sich lassen</b> = «может быть сделано». Замена <code>können + Passiv</code>.</div></li>
+          <li><span class="n">5</span><div>После lassen — всегда <b>Akkusativ</b>. Не «кому», а «кого».</div></li>
+          <li><span class="n">6</span><div>В Perfekt <b>ge-</b> только у «оставлять». Во всех остальных значениях — <code>lassen</code> в инфинитиве.</div></li>
+          <li><span class="n">7</span><div>Два глагола: спрягаемый на 2-м месте, инфинитив в конец. Три глагола: <code>lassen</code> уезжает в самый конец.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    Немецкая грамматика · разбор без воды<br>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- nav shadow ---------- */
+var nav = document.getElementById('nav');
+window.addEventListener('scroll', function(){
+  nav.classList.toggle('stuck', window.scrollY > 8);
+}, {passive:true});
+
+/* ---------- hero choreography ---------- */
+var hero = document.getElementById('hero');
+Array.prototype.forEach.call(hero.querySelectorAll('[data-fx]'), function(el){
+  var i = +el.getAttribute('data-fx');
+  var isDrop = el.classList.contains('fxd');
+  setTimeout(function(){
+    el.classList.add(isDrop ? 'fxd-run' : 'fx-run');
+  }, RM ? 0 : 140 + i*105);
+});
+
+/* ---------- scroll reveal ---------- */
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {rootMargin:'0px 0px -8% 0px', threshold:.12});
+Array.prototype.forEach.call(document.querySelectorAll('.rv'), function(el){ io.observe(el); });
+
+/* Safety net: IntersectionObserver does not report while a document is hidden
+   (background tab, offscreen render). Sweep the rects directly so content can
+   never stay invisible. */
+function sweep(){
+  var h = window.innerHeight || 800, left = 0;
+  Array.prototype.forEach.call(document.querySelectorAll('.rv:not(.in)'), function(el){
+    var r = el.getBoundingClientRect();
+    if(r.top < h * 0.94){ el.classList.add('in'); io.unobserve(el); }
+    else left++;
+  });
+  return left;
+}
+/* Generic "fire once when this element is on screen", with the same fallback. */
+var pending = [];
+function whenVisible(el, ratio, cb){
+  var done = false;
+  function fire(){ if(done) return; done = true; cb(); }
+  var o = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ o.disconnect(); fire(); } });
+  }, {threshold:ratio});
+  o.observe(el);
+  pending.push(function(){
+    if(done) return true;
+    var r = el.getBoundingClientRect(), h = window.innerHeight || 800;
+    if(r.top < h * (1 - ratio * 0.5) && r.bottom > h * ratio * 0.5){ o.disconnect(); fire(); }
+    return done;
+  });
+}
+function sweepPending(){
+  pending = pending.filter(function(f){ return !f(); });
+}
+
+var sweeping = false;
+function queueSweep(){
+  if(sweeping) return;
+  sweeping = true;
+  var run = function(){ sweeping = false; sweep(); sweepPending(); };
+  /* rAF is paused while a document is hidden — fall back to a timer there. */
+  if(document.hidden) setTimeout(run, 60); else requestAnimationFrame(run);
+}
+window.addEventListener('scroll', queueSweep, {passive:true});
+window.addEventListener('resize', queueSweep, {passive:true});
+document.addEventListener('visibilitychange', queueSweep);
+window.addEventListener('load', queueSweep);
+setTimeout(function(){ sweep(); sweepPending(); }, 1200);
+
+/* ---------- scene: schneiden vs lassen schneiden ---------- */
+var SCENES = [
+  {
+    chips:[['Ich',0],['schneide',1],['meine Haare',0]],
+    ru:'Я стригу свои волосы. Сам. Ножницами.',
+    lab:'беру ножницы',
+    mid:false,
+    verdict:'Одно действие, один исполнитель. <b>Ты.</b> Немец услышит именно это.'
+  },
+  {
+    chips:[['Ich',0],['lasse',1],['meine Haare',0],['schneiden',1]],
+    ru:'Я поручаю постричь свои волосы. То есть — я подстригся.',
+    lab:'поручаю',
+    mid:true,
+    verdict:'Между тобой и результатом встаёт <b>кто-то ещё</b>. Именно это и добавляет lassen.'
+  }
+];
+var scChips = document.getElementById('scChips'),
+    scRu = document.getElementById('scRu'),
+    scVer = document.getElementById('scVerdict'),
+    midWrap = document.getElementById('midWrap'),
+    lab1 = document.getElementById('lab1');
+
+function renderScene(n){
+  var s = SCENES[n];
+  scChips.innerHTML = '';
+  s.chips.forEach(function(c, i){
+    var el = document.createElement('span');
+    el.className = 'chip' + (c[1] ? ' hi' : '');
+    el.style.setProperty('--i', i);
+    el.textContent = c[0];
+    scChips.appendChild(el);
+  });
+  scRu.textContent = s.ru;
+  lab1.textContent = s.lab;
+  midWrap.classList.toggle('show', s.mid);
+  scVer.innerHTML = s.verdict;
+}
+Array.prototype.forEach.call(document.querySelectorAll('.scene-tab'), function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.scene-tab').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    renderScene(+b.getAttribute('data-sc'));
+  });
+});
+renderScene(0);
+
+/* ---------- meanings ---------- */
+var MEANS = [
+  {t:'Оставлять', de:'Vollverb · основное значение',
+   ex:[['Ich lasse meine Tasche im Auto.','Я оставляю сумку в машине.'],
+       ['Ich habe meine Tasche im Auto gelassen.','Я оставил сумку в машине.'],
+       ['Ich lasse das Rauchen.','Я бросаю курить.']],
+   tip:'Единственное значение, где в Perfekt появляется <b>gelassen</b> с приставкой ge-. Запомни его как исключение — дальше будет проще.'},
+  {t:'Поручить кому-то сделать', de:'etw. machen lassen · чужими руками',
+   ex:[['Ich lasse mein Auto waschen.','Я мою машину. То есть её моют.'],
+       ['Ich lasse die Unterlagen beglaubigen.','Я заверяю документы.'],
+       ['Ich lasse mein Fahrrad reparieren.','Я чиню велосипед.'],
+       ['Ich muss meine Uhr reparieren lassen.','Мне нужно починить часы.']],
+   tip:'Самое частое значение в жизни. Всё, что ты «делаешь», но руками другого человека, — через lassen.'},
+  {t:'Разрешать и позволять', de:'jemanden etwas tun lassen',
+   ex:[['Ich lasse mein Kind fernsehen.','Я разрешаю ребёнку смотреть телевизор.'],
+       ['Der Chef lässt uns an der Konferenz teilnehmen.','Шеф разрешает нам участвовать в конференции.'],
+       ['Sie hat mich nicht gehen lassen.','Она не позволила мне уйти.'],
+       ['Er lässt Sie grüßen.','Он велит передать вам привет.']],
+   tip:'Ловушка падежа: по-русски разрешаем «кому», по-немецки — «кого». <b>mein</b> Kind, а не meinem Kind.'},
+  {t:'Давай', de:'Lass uns … · Imperativ',
+   ex:[['Lass uns gehen!','Пойдём! / Давай пойдём!'],
+       ['Lass uns Musik hören.','Давай послушаем музыку.'],
+       ['Lasst uns reisen.','Давайте путешествовать.']],
+   tip:'На русский часто вообще не переводится. «Lass uns gehen» — это просто «Пойдём».'},
+  {t:'Позвольте', de:'Lassen Sie mich … · вежливая форма',
+   ex:[['Lassen Sie mich Ihnen helfen.','Позвольте вам помочь.'],
+       ['Lass mich heute Abend die Rechnung bezahlen!','Позволь мне сегодня оплатить счёт!'],
+       ['Lassen Sie ihn schlafen!','Дайте ему поспать!']],
+   tip:'Тот же Imperativ, что и «давай», только направлен на себя: не «давай сделаем», а «дай мне сделать».'},
+  {t:'Может быть сделано', de:'sich lassen · вместо können + Passiv',
+   ex:[['Die Tür lässt sich öffnen.','Дверь можно открыть.'],
+       ['Viele Krankheiten lassen sich heilen.','Многие болезни можно вылечить.'],
+       ['Diese Aufgabe lässt sich lösen.','Эту задачу можно решить.'],
+       ['Das lässt sich hören.','Это можно послушать. / Звучит неплохо.']],
+   tip:'Дословно: дверь <b>позволяет себя</b> открыть. Немцы любят эту конструкцию — она короче, чем «kann geöffnet werden».'}
+];
+var meansBox = document.getElementById('means');
+MEANS.forEach(function(m, i){
+  var d = document.createElement('div');
+  d.className = 'mean';
+  var exHtml = m.ex.map(function(e){
+    return '<div class="ex"><div class="de">'+e[0]+'</div><div class="ru">'+e[1]+'</div></div>';
+  }).join('');
+  d.innerHTML =
+    '<button class="mean-head" aria-expanded="false">'+
+      '<span class="mean-num">'+(i+1)+'</span>'+
+      '<span class="mean-t"><h4>'+m.t+'</h4><span class="de">'+m.de+'</span></span>'+
+      '<svg class="mean-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'+
+    '</button>'+
+    '<div class="mean-body"><div><div class="mean-inner">'+exHtml+
+      '<div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><div>'+m.tip+'</div></div>'+
+    '</div></div></div>';
+  var head = d.querySelector('.mean-head');
+  head.addEventListener('click', function(){
+    var open = d.classList.toggle('open');
+    head.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  meansBox.appendChild(d);
+  if(i === 1){ d.classList.add('open'); head.setAttribute('aria-expanded','true'); }
+});
+
+/* ---------- conjugation ---------- */
+var PRON = ['ich','du','er, sie, es','wir','ihr','sie','Sie'];
+var CJ = [
+  {h:'Präsens',  f:['lasse','l<em>ä</em>sst','l<em>ä</em>sst','lassen','lasst','lassen','lassen']},
+  {h:'Präteritum',f:['ließ','ließt','ließ','ließen','ließt','ließen','ließen']},
+  {h:'Perfekt',  f:['habe gelassen','hast gelassen','hat gelassen','haben gelassen','habt gelassen','haben gelassen','haben gelassen']}
+];
+var cjBody = document.getElementById('cjBody'), cjHead = document.getElementById('cjHead');
+function renderCj(n){
+  cjHead.textContent = CJ[n].h;
+  cjBody.innerHTML = PRON.map(function(p, i){
+    return '<tr style="--i:'+i+'"><td class="pron">'+p+'</td><td class="form">'+CJ[n].f[i]+'</td></tr>';
+  }).join('');
+}
+Array.prototype.forEach.call(document.querySelectorAll('#cjTabs .tab'), function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#cjTabs .tab').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    renderCj(+b.getAttribute('data-cj'));
+  });
+});
+renderCj(0);
+
+/* ---------- sentence builder ---------- */
+var BUILDS = [
+  {
+    goal:'Я мою машину — <b>не сам</b>',
+    ru:'Я мою (мне моют) мою машину.',
+    steps:[
+      {w:'Ich', tag:'позиция 1', cls:'', note:'<strong>Кто.</strong> Подлежащее на первом месте. Пока ничего необычного.'},
+      {w:'lasse', tag:'позиция 2 · спрягается', cls:'v', note:'<strong>lassen встаёт вторым и спрягается.</strong> Это единственный глагол в предложении, который меняет форму по лицу.'},
+      {w:'mein Auto', tag:'Akkusativ', cls:'k', note:'<strong>Что поручаем.</strong> После lassen — винительный падеж. Всегда. Без вариантов.'},
+      {w:'waschen', tag:'инфинитив · в конец', cls:'g', note:'<strong>Смысловой глагол уезжает в конец</strong> и остаётся в инфинитиве. Не «wasche», не «gewaschen» — <b>waschen</b>.'}
+    ]
+  },
+  {
+    goal:'Я <b>хочу</b> подстричься',
+    ru:'Я хочу постричься.',
+    steps:[
+      {w:'Ich', tag:'позиция 1', cls:'', note:'<strong>Кто.</strong> Тут без изменений.'},
+      {w:'will', tag:'позиция 2 · модальный', cls:'v', note:'<strong>Появился модальный глагол.</strong> Теперь спрягается он, а lassen уходит с позиции 2.'},
+      {w:'meine Haare', tag:'Akkusativ', cls:'k', note:'<strong>Что.</strong> Падеж тот же — Akkusativ.'},
+      {w:'schneiden', tag:'инфинитив · предпоследний', cls:'g', note:'<strong>Смысловой глагол встаёт предпоследним.</strong> В инфинитиве.'},
+      {w:'lassen', tag:'инфинитив · в самый конец', cls:'v', note:'<strong>lassen уезжает в самый конец</strong> и тоже стоит в инфинитиве. Порядок: смысловой, потом lassen. Не наоборот.'}
+    ]
+  },
+  {
+    goal:'Я <b>подстригся</b> — прошедшее время',
+    ru:'Я подстригся (меня постригли).',
+    steps:[
+      {w:'Ich', tag:'позиция 1', cls:'', note:'<strong>Кто.</strong> Стартуем как обычно.'},
+      {w:'habe', tag:'позиция 2 · Hilfsverb', cls:'v', note:'<strong>Perfekt строится через haben.</strong> lassen всегда берёт haben, никогда sein.'},
+      {w:'meine Haare', tag:'Akkusativ', cls:'k', note:'<strong>Что.</strong> Опять Akkusativ.'},
+      {w:'schneiden', tag:'инфинитив', cls:'g', note:'<strong>Тут начинается фокус.</strong> Ожидаешь geschnitten — а стоит инфинитив schneiden.'},
+      {w:'lassen', tag:'НЕ gelassen', cls:'v', note:'<strong>Ersatzinfinitiv.</strong> Глаголов трое, поэтому последние два остаются в инфинитиве. <b>gelassen</b> тут не бывает — только <b>lassen</b>.'}
+    ]
+  },
+  {
+    goal:'Дверь <b>можно</b> открыть',
+    ru:'Дверь можно открыть.',
+    steps:[
+      {w:'Die Tür', tag:'позиция 1', cls:'', note:'<strong>Предмет становится подлежащим.</strong> Не «кто-то открывает дверь», а «дверь позволяет себя».'},
+      {w:'lässt', tag:'позиция 2 · умлаут', cls:'v', note:'<strong>er/sie/es → lässt.</strong> Тот самый умлаут из таблицы спряжения.'},
+      {w:'sich', tag:'возвратная частица', cls:'k', note:'<strong>sich — ключ ко всей конструкции.</strong> Без него получится «дверь кого-то открывает».'},
+      {w:'öffnen', tag:'инфинитив · в конец', cls:'g', note:'<strong>Готово.</strong> <code>lässt sich öffnen</code> = <code>kann geöffnet werden</code>, только на два слова короче.'}
+    ]
+  }
+];
+var bTab = 0, bStep = 0, bAuto = null;
+var bGoal = document.getElementById('bGoal'), bRail = document.getElementById('bRail'),
+    bNote = document.getElementById('bNote'), bDots = document.getElementById('bDots'),
+    bPrev = document.getElementById('bPrev'), bNext = document.getElementById('bNext'),
+    bFinal = document.getElementById('bFinal');
+
+function buildRail(){
+  var B = BUILDS[bTab];
+  bGoal.innerHTML = 'Цель: ' + B.goal;
+  bRail.innerHTML = B.steps.map(function(s, i){
+    return '<div class="slot" data-s="'+i+'"><span class="word '+s.cls+'">'+s.w+'</span><span class="tag">'+s.tag+'</span></div>';
+  }).join('');
+  bDots.innerHTML = B.steps.map(function(){ return '<i></i>'; }).join('');
+  bFinal.innerHTML = '<span>' + B.steps.map(function(s){ return s.w; }).join(' ') + '.</span><span class="ru">' + B.ru + '</span>';
+}
+function paint(){
+  var B = BUILDS[bTab];
+  Array.prototype.forEach.call(bRail.children, function(el, i){
+    el.classList.toggle('on', i <= bStep);
+    el.classList.toggle('act', i === bStep);
+  });
+  Array.prototype.forEach.call(bDots.children, function(el, i){
+    el.classList.toggle('on', i === bStep);
+  });
+  bNote.innerHTML = B.steps[bStep].note;
+  bNote.classList.remove('flash');
+  void bNote.offsetWidth;
+  if(!RM) bNote.classList.add('flash');
+  bPrev.disabled = bStep === 0;
+  bNext.disabled = bStep === B.steps.length - 1;
+  bFinal.classList.toggle('on', bStep === B.steps.length - 1);
+}
+function go(n){
+  var B = BUILDS[bTab];
+  bStep = Math.max(0, Math.min(B.steps.length - 1, n));
+  paint();
+}
+function setTab(n){
+  clearInterval(bAuto); bAuto = null;
+  bTab = n; bStep = 0;
+  buildRail(); paint();
+}
+bNext.addEventListener('click', function(){ clearInterval(bAuto); bAuto = null; go(bStep + 1); });
+bPrev.addEventListener('click', function(){ clearInterval(bAuto); bAuto = null; go(bStep - 1); });
+Array.prototype.forEach.call(document.querySelectorAll('#bTabs .b-tab'), function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#bTabs .b-tab').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    setTab(+b.getAttribute('data-b'));
+  });
+});
+setTab(0);
+
+/* autoplay the first walkthrough once it scrolls into view */
+whenVisible(document.getElementById('builder'), .4, function(){
+  if(RM) return;
+  bAuto = setInterval(function(){
+    if(bStep >= BUILDS[bTab].steps.length - 1){ clearInterval(bAuto); bAuto = null; return; }
+    go(bStep + 1);
+  }, 2100);
+});
+
+/* ---------- morph reveal ---------- */
+var morph1 = document.getElementById('morph1');
+whenVisible(morph1, .5, function(){ morph1.classList.add('in'); });
+
+/* ---------- quiz ---------- */
+var QS = [
+  {q:'Ты вышел из парикмахерской. Как сказать «я подстригся»?',
+   sub:'Ich habe meine Haare …',
+   o:['geschnitten','schneiden gelassen','schneiden lassen'], a:2,
+   e:'Три глагола: <code>habe</code> + <code>schneiden</code> + <code>lassen</code>. Последние два остаются в инфинитиве — это Ersatzinfinitiv. Вариант <code>geschnitten</code> означал бы, что ты сам взял ножницы.'},
+  {q:'Я разрешаю своему ребёнку смотреть телевизор',
+   sub:'Ich lasse … Kind fernsehen.',
+   o:['meinem','mein','meines'], a:1,
+   e:'После lassen — <b>Akkusativ</b>, а не Dativ. По-русски разрешаем «кому», по-немецки — «кого». Поэтому <code>mein Kind</code>.'},
+  {q:'«Давай пойдём!»',
+   sub:'',
+   o:['Lass uns gehen!','Lassen wir gehen!','Lass uns zu gehen!'], a:0,
+   e:'<code>Lass uns + Infinitiv</code> — стандартный призыв к действию. Часто на русский переводится просто «Пойдём», без «давай».'},
+  {q:'«Дверь можно открыть»',
+   sub:'Die Tür …',
+   o:['kann öffnen','lässt sich öffnen','lässt öffnen'], a:1,
+   e:'Конструкция <code>sich lassen + Infinitiv</code> заменяет <code>können + Passiv</code>. Без <code>sich</code> получится, что дверь открывает кого-то другого.'},
+  {q:'Я хочу постричься',
+   sub:'Ich will meine Haare … …',
+   o:['lassen schneiden','schneiden lassen','geschnitten lassen'], a:1,
+   e:'Порядок в конце строгий: сначала смысловой глагол, потом lassen. Модальный <code>will</code> спрягается на втором месте, оба остальных — в инфинитиве.'},
+  {q:'Perfekt от «Ich lasse meine Tasche im Auto»',
+   sub:'Ich habe meine Tasche im Auto …',
+   o:['lassen','gelassen','liegen lassen'], a:1,
+   e:'Тут lassen — единственный смысловой глагол в значении «оставлять». Глагол один, значит обычный Partizip II: <code>gelassen</code>. Это тот самый случай-исключение.'}
+];
+var qi = 0, qScore = 0;
+var qBody = document.getElementById('qBody'), qBar = document.getElementById('qBar');
+
+function renderQ(){
+  if(qi >= QS.length) return renderDone();
+  var Q = QS[qi];
+  qBar.style.width = (qi / QS.length * 100) + '%';
+  qBody.innerHTML =
+    '<div class="q-meta"><span>Вопрос '+(qi+1)+' / '+QS.length+'</span><span>'+qScore+' верных</span></div>'+
+    '<div class="q-txt">'+Q.q+'</div>'+
+    (Q.sub ? '<div class="q-sub">'+Q.sub+'</div>' : '')+
+    '<div class="opts">'+Q.o.map(function(o, i){
+      return '<button class="opt" data-i="'+i+'"><span class="k">'+String.fromCharCode(65+i)+'</span>'+o+'</button>';
+    }).join('')+'</div>'+
+    '<div class="q-exp"><div><p>'+Q.e+'</p></div></div>'+
+    '<div class="q-next" style="display:none"><button class="btn btn-blue btn-sm" id="qNext">'+(qi === QS.length-1 ? 'Результат' : 'Дальше')+'</button></div>';
+
+  var opts = qBody.querySelectorAll('.opt');
+  Array.prototype.forEach.call(opts, function(b){
+    b.addEventListener('click', function(){
+      var pick = +b.getAttribute('data-i');
+      Array.prototype.forEach.call(opts, function(x){ x.disabled = true; });
+      if(pick === Q.a){ b.classList.add('right'); qScore++; }
+      else { b.classList.add('wrong'); opts[Q.a].classList.add('right'); }
+      qBody.querySelector('.q-exp').classList.add('on');
+      qBody.querySelector('.q-next').style.display = 'flex';
+      qBody.querySelector('.q-meta span:last-child').textContent = qScore + ' верных';
+      document.getElementById('qNext').addEventListener('click', function(){ qi++; renderQ(); });
+    });
+  });
+}
+function renderDone(){
+  qBar.style.width = '100%';
+  var verdict = qScore === 6 ? 'Шесть из шести. Иди пиши немцам в чат.'
+              : qScore >= 4 ? 'Норм. Ошибки — там, где глаголы разъезжаются по краям.'
+              : 'Пока плохо. Вернись к разделу «Порядок слов» и пройди тест ещё раз.';
+  qBody.innerHTML =
+    '<div class="q-done">'+
+      '<div class="q-score">'+qScore+'<small>/'+QS.length+'</small></div>'+
+      '<p class="lede" style="margin:14px auto 0">'+verdict+'</p>'+
+      '<div class="btn-row" style="justify-content:center;margin-top:20px">'+
+        '<button class="btn btn-ghost" id="qAgain">Пройти заново</button>'+
+        '<a class="btn btn-blue" href="#stellas">Что дальше</a>'+
+      '</div>'+
+    '</div>';
+  document.getElementById('qAgain').addEventListener('click', function(){ qi = 0; qScore = 0; renderQ(); });
+}
+renderQ();
+
+/* ---------- counters ---------- */
+Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function(el){
+  var end = +el.getAttribute('data-count'), suffix = end >= 200 ? '+' : '';
+  whenVisible(el, .6, function(){
+    if(RM){ el.textContent = end + suffix; return; }
+    var t0 = null, dur = 1250;
+    function tick(t){
+      if(!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix;
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+});
+
+/* ---------- smooth anchors ---------- */
+Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function(a){
+  a.addEventListener('click', function(ev){
+    var id = a.getAttribute('href');
+    if(id.length < 2) return;
+    var t = document.querySelector(id);
+    if(!t) return;
+    ev.preventDefault();
+    var y = t.getBoundingClientRect().top + window.scrollY - 78;
+    window.scrollTo({top:y, behavior: RM ? 'auto' : 'smooth'});
+  });
+});
+})();
+</script>
+
+</body>
+</html>
